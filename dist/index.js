@@ -22,8 +22,8 @@ async function main() {
         function ask(rl, prompt) {
             return new Promise((resolve) => rl.question(prompt + " ", resolve));
         }
-        const answer = await ask(rl, question.prompt + `${question.help ? " (Hint: " + question.help + ")" : ""}`);
-        if (isAnswerCorrect(question, answer)) {
+        const userAnswer = await ask(rl, question.prompt + `${question.help ? " (Hint: " + question.help + ")" : ""}`);
+        if (isAnswerCorrect(question, userAnswer)) {
             userScore += 2;
             console.log("Correct!");
         }
@@ -33,5 +33,6 @@ async function main() {
         }
         console.log("Score:", userScore.toString());
     }
+    rl.close();
 }
 main();
